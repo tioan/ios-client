@@ -157,7 +157,13 @@ class PacketTunnelProviderSettingsManager {
         var searchDomains: [String] = []
         for domain in config.domains {
             if !domain.disabled && !domain.matchOnly {
-                searchDomains.append(domain.domain)
+                // The Go core hands over fully qualified names ("peer.example.com.").
+                // A search domain is a suffix appended to short names, so pass it
+                // without the root dot.
+                let suffix = domain.domain.hasSuffix(".") ? String(domain.domain.dropLast()) : domain.domain
+                if !suffix.isEmpty {
+                    searchDomains.append(suffix)
+                }
             }
         }
         if !searchDomains.isEmpty {
