@@ -34,6 +34,12 @@ struct TVServerView: View {
     @State private var setupKey = ""
     @State private var showSetupKeyField = false
 
+    // tvOS edits a TextField in a full-screen keyboard presented over this
+    // view; dismissing it runs onAppear again. Only the first appearance may
+    // reset the form, or the URL typed before the setup key is lost and
+    // "Change" falls back to the default server.
+    @State private var hasAppeared = false
+
     // Focus states
     @FocusState private var focusedField: FocusedField?
 
@@ -280,6 +286,8 @@ struct TVServerView: View {
             }
         }
         .onAppear {
+            guard !hasAppeared else { return }
+            hasAppeared = true
             focusedField = .serverUrl
             loadCurrentServerUrl()
         }
