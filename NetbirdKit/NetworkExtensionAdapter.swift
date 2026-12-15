@@ -1308,13 +1308,13 @@ public class NetworkExtensionAdapter: ObservableObject {
     }
 
     /// Applies granular On Demand rules based on Wi-Fi/Cellular policies and network lists.
-    func applyOnDemandRules(wifiPolicy: WiFiOnDemandPolicy, cellularPolicy: CellularOnDemandPolicy, wifiNetworks: [String]) {
+    func applyOnDemandRules(wifiPolicy: WiFiOnDemandPolicy, cellularPolicy: CellularOnDemandPolicy, wifiNetworks: [String], domains: [String] = []) {
         guard let manager = self.vpnManager else {
             logger.warning("applyOnDemandRules: No VPN manager available")
             return
         }
 
-        let rules = buildOnDemandRulesFrom(wifiPolicy: wifiPolicy, cellularPolicy: cellularPolicy, wifiNetworks: wifiNetworks)
+        let rules = buildOnDemandRulesFrom(wifiPolicy: wifiPolicy, cellularPolicy: cellularPolicy, wifiNetworks: wifiNetworks, domains: domains)
         if rules.isEmpty {
             // All policies are "Do Nothing" — don't interfere with connection state
             let ignoreRule = NEOnDemandRuleIgnore()
@@ -1341,11 +1341,12 @@ public class NetworkExtensionAdapter: ObservableObject {
         let wifiPolicy = WiFiOnDemandPolicy(rawValue: wifiRaw) ?? .always
         let cellularPolicy = CellularOnDemandPolicy(rawValue: cellularRaw) ?? .always
         let wifiNetworks = userDefaults?.stringArray(forKey: GlobalConstants.keyOnDemandWiFiNetworks) ?? []
-        return buildOnDemandRulesFrom(wifiPolicy: wifiPolicy, cellularPolicy: cellularPolicy, wifiNetworks: wifiNetworks)
+        let domains = userDefaults?.stringArray(forKey: GlobalConstants.keyOnDemandDomains) ?? []
+        return buildOnDemandRulesFrom(wifiPolicy: wifiPolicy, cellularPolicy: cellularPolicy, wifiNetworks: wifiNetworks, domains: domains)
     }
 
     /// Converts policy enums into NEOnDemandRule objects.
-    private func buildOnDemandRulesFrom(wifiPolicy: WiFiOnDemandPolicy, cellularPolicy: CellularOnDemandPolicy, wifiNetworks: [String]) -> [NEOnDemandRule] {
+    private func buildOnDemandRulesFrom(wifiPolicy: WiFiOnDemandPolicy, cellularPolicy: CellularOnDemandPolicy, wifiNetworks: [String], domains: [String] = []) -> [NEOnDemandRule] {
         #if os(tvOS)
         // Apple TV exposes a single "always connect" behaviour: there are no per-network
         // rules (NEHotspotNetwork is unavailable) and no cellular interface. The match must
@@ -1389,7 +1390,9 @@ public class NetworkExtensionAdapter: ObservableObject {
             rule.interfaceTypeMatch = .wiFi
             rules.append(rule)
         case .doNothing:
-            break
+            if let rule = domainRule(interface: .wiFi, domains: domains) {
+                rules.append(rule)
+            }
         }
 
         // Cellular rules
@@ -1403,12 +1406,30 @@ public class NetworkExtensionAdapter: ObservableObject {
             rule.interfaceTypeMatch = .cellular
             rules.append(rule)
         case .doNothing:
-            break
+            if let rule = domainRule(interface: .cellular, domains: domains) {
+                rules.append(rule)
+            }
         }
 
         return rules
         #endif
     }
+
+    #if os(iOS)
+    /// Domain-based On Demand for an interface whose policy is "Do Nothing": the system
+    /// starts the tunnel when an app connects to a host name under one of `domains` and that
+    /// name cannot be resolved without it. Returns nil when no domains are configured, so
+    /// "Do Nothing" keeps its old meaning.
+    private func domainRule(interface: NEOnDemandRuleInterfaceType, domains: [String]) -> NEOnDemandRule? {
+        let cleaned = OnDemandDomains.normalized(domains)
+        guard !cleaned.isEmpty else { return nil }
+        let connectionRule = NEEvaluateConnectionRule(matchDomains: cleaned, andAction: .connectIfNeeded)
+        let rule = NEOnDemandRuleEvaluateConnection()
+        rule.interfaceTypeMatch = interface
+        rule.connectionRules = [connectionRule]
+        return rule
+    }
+    #endif
 
     /// Returns the current On Demand enabled state from the VPN manager.
     var isOnDemandEnabled: Bool {

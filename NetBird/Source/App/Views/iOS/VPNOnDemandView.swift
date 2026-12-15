@@ -15,6 +15,7 @@ struct VPNOnDemandView: View {
     @State private var currentSSID: String?
     @State private var showAddNetworkField = false
     @State private var newNetworkName = ""
+    @State private var newDomain = ""
 
     private let wifiOptions = WiFiOnDemandPolicy.allCases
     private let cellularOptions = CellularOnDemandPolicy.allCases
@@ -100,6 +101,11 @@ struct VPNOnDemandView: View {
                     )
                     .mdmLocked(onDemandLocked)
                 }
+
+                if viewModel.onDemandWiFiPolicy == .doNothing || viewModel.onDemandCellularPolicy == .doNothing {
+                    domainListSection
+                        .mdmLocked(onDemandLocked)
+                }
             }
         }
         .navigationTitle("VPN On Demand")
@@ -174,6 +180,44 @@ struct VPNOnDemandView: View {
                     }
                 }
             }
+        }
+    }
+
+    private var domainListSection: some View {
+        Section {
+            ForEach(viewModel.onDemandDomains, id: \.self) { domain in
+                HStack {
+                    Image(systemName: "globe")
+                        .foregroundColor(.accentColor)
+                    Text(domain)
+                        .foregroundColor(Color("TextPrimary"))
+                    Spacer()
+                    Button {
+                        viewModel.removeOnDemandDomain(domain)
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(Color("TextSecondary"))
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+
+            HStack {
+                TextField("Domain, e.g. netbird.cloud", text: $newDomain)
+                    .disableAutocorrection(true)
+                    .autocapitalization(.none)
+                    .keyboardType(.URL)
+                Button("Add") {
+                    if viewModel.addOnDemandDomain(newDomain) {
+                        newDomain = ""
+                    }
+                }
+                .disabled(OnDemandDomains.normalize(newDomain) == nil)
+            }
+        } header: {
+            Text("Connect When Reaching These Domains")
+        } footer: {
+            Text("On networks set to Do Nothing, NetBird connects when an app opens a name under one of these domains that cannot be reached without NetBird.")
         }
     }
 

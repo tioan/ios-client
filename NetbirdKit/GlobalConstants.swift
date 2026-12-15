@@ -19,6 +19,7 @@ struct GlobalConstants {
     static let keyOnDemandWiFiPolicy = "netbird.onDemand.wifiPolicy"
     static let keyOnDemandCellularPolicy = "netbird.onDemand.cellularPolicy"
     static let keyOnDemandWiFiNetworks = "netbird.onDemand.wifiNetworks"
+    static let keyOnDemandDomains = "netbird.onDemand.domains"
     static let keyKnownSSIDs = "netbird.knownSSIDs"
 
     // Widget shared state keys

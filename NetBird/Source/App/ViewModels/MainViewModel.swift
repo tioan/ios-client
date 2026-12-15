@@ -147,6 +147,7 @@ class ViewModel: ObservableObject {
     @Published var onDemandWiFiPolicy: WiFiOnDemandPolicy = .always
     @Published var onDemandCellularPolicy: CellularOnDemandPolicy = .always
     @Published var onDemandWiFiNetworks: [String] = []
+    @Published var onDemandDomains: [String] = []
     @Published var knownSSIDs: [String] = []
     @Published var showRosenpassChangedAlert = false
     /// MDM enforcement snapshot rendered by the Go layer. `.empty` means no
@@ -1324,6 +1325,7 @@ class ViewModel: ObservableObject {
         self.onDemandWiFiPolicy = WiFiOnDemandPolicy(rawValue: wifiRaw) ?? .always
         self.onDemandCellularPolicy = CellularOnDemandPolicy(rawValue: cellularRaw) ?? .always
         self.onDemandWiFiNetworks = userDefaults?.stringArray(forKey: GlobalConstants.keyOnDemandWiFiNetworks) ?? []
+        self.onDemandDomains = userDefaults?.stringArray(forKey: GlobalConstants.keyOnDemandDomains) ?? []
         self.knownSSIDs = userDefaults?.stringArray(forKey: GlobalConstants.keyKnownSSIDs) ?? []
     }
 
@@ -1332,12 +1334,14 @@ class ViewModel: ObservableObject {
         userDefaults?.set(onDemandWiFiPolicy.rawValue, forKey: GlobalConstants.keyOnDemandWiFiPolicy)
         userDefaults?.set(onDemandCellularPolicy.rawValue, forKey: GlobalConstants.keyOnDemandCellularPolicy)
         userDefaults?.set(onDemandWiFiNetworks, forKey: GlobalConstants.keyOnDemandWiFiNetworks)
+        userDefaults?.set(onDemandDomains, forKey: GlobalConstants.keyOnDemandDomains)
 
         if connectOnDemand {
             networkExtensionAdapter.applyOnDemandRules(
                 wifiPolicy: onDemandWiFiPolicy,
                 cellularPolicy: onDemandCellularPolicy,
-                wifiNetworks: onDemandWiFiNetworks
+                wifiNetworks: onDemandWiFiNetworks,
+                domains: onDemandDomains
             )
         }
     }
@@ -1351,6 +1355,20 @@ class ViewModel: ObservableObject {
 
     func removeOnDemandWiFiNetwork(at offsets: IndexSet) {
         onDemandWiFiNetworks.remove(atOffsets: offsets)
+        saveOnDemandSettings()
+    }
+
+    /// Adds a domain for domain-based On Demand. Returns false for an invalid or duplicate entry.
+    @discardableResult
+    func addOnDemandDomain(_ domain: String) -> Bool {
+        guard let cleaned = OnDemandDomains.normalize(domain), !onDemandDomains.contains(cleaned) else { return false }
+        onDemandDomains.append(cleaned)
+        saveOnDemandSettings()
+        return true
+    }
+
+    func removeOnDemandDomain(_ domain: String) {
+        onDemandDomains.removeAll { $0 == domain }
         saveOnDemandSettings()
     }
 
