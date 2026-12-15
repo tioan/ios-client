@@ -22,6 +22,7 @@ import SwiftUI
 /// the screen doesn't reflow as routes come and go.
 struct TVExitNodeSelector: View {
     @ObservedObject var routeViewModel: RoutesViewModel
+    @EnvironmentObject private var viewModel: ViewModel
 
     @State private var isPresentingList = false
     @FocusState private var isFocused: Bool
@@ -46,9 +47,26 @@ struct TVExitNodeSelector: View {
         // Losing the tunnel clears every route, which would leave the open sheet listing
         // nothing but "None".
         .onChange(of: isAvailable) { available in
-            guard !available, isPresentingList else { return }
-            isPresentingList = false
+            guard available else {
+                if isPresentingList { isPresentingList = false }
+                return
+            }
+            presentIfRequested()
         }
+        // The Top Shelf "Choose exit node" card. On a cold launch the routes arrive
+        // after the link, so the request waits for them (see TVMainView).
+        .onChange(of: viewModel.tvDestination) {
+            presentIfRequested()
+        }
+        .onAppear {
+            presentIfRequested()
+        }
+    }
+
+    private func presentIfRequested() {
+        guard viewModel.tvDestination == .exitNodes, isAvailable else { return }
+        viewModel.tvDestination = nil
+        isPresentingList = true
     }
 
     private var card: some View {

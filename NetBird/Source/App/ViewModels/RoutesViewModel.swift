@@ -159,6 +159,38 @@ class RoutesViewModel: ObservableObject {
         selectRoute(route: exitNode)
     }
 
+    /// An exit node change asked for by a link (the tvOS Top Shelf), waiting for the
+    /// routes when it arrived before them. See `ExitNodeRequest`.
+    private var pendingExitNodeRequest: (request: ExitNodeRequest, expires: Date)?
+
+    /// Applies an exit node change asked for from outside the exit node UI: now if the
+    /// routes are known, else after the next read that brings them, within
+    /// `ExitNodeRequest.lifetime`.
+    func request(_ request: ExitNodeRequest, now: Date = Date()) {
+        pendingExitNodeRequest = (request, now.addingTimeInterval(ExitNodeRequest.lifetime))
+        applyPendingExitNodeRequest(now: now)
+    }
+
+    private func applyPendingExitNodeRequest(now: Date = Date()) {
+        guard let pending = pendingExitNodeRequest else { return }
+        guard now < pending.expires else {
+            pendingExitNodeRequest = nil
+            return
+        }
+        switch pending.request.resolve(exitNodes: exitNodes.map(\.name), selected: selectedExitNode?.name) {
+        case .wait:
+            return
+        case .done:
+            pendingExitNodeRequest = nil
+        case .select(let name):
+            pendingExitNodeRequest = nil
+            setExitNode(exitNodes.first { $0.name == name })
+        case .deselect:
+            pendingExitNodeRequest = nil
+            setExitNode(nil)
+        }
+    }
+
     /// Drops every cached route. Called when the tunnel goes down: the network map is only
     /// readable through the extension, so keeping stale entries would leave the exit node
     /// selector offering nodes that can no longer be applied.
@@ -172,6 +204,8 @@ class RoutesViewModel: ObservableObject {
         pendingNetworkMapRefresh?.cancel()
         pendingNetworkMapRefresh = nil
         advanceNetworkMapEpoch()
+        // A request for the tunnel that just went down has nothing left to apply to.
+        pendingExitNodeRequest = nil
         guard !routeInfo.isEmpty else { return }
         routeInfo = []
     }
@@ -194,6 +228,7 @@ class RoutesViewModel: ObservableObject {
                 case .success(let details):
                     self.routeInfo = details.routeSelectionInfo
                     print("Route count: \(details.routeSelectionInfo.count)")
+                    self.applyPendingExitNodeRequest()
                 case .failure(let error):
                     // A request that never reached the core says nothing about the network
                     // map, so the cached list stands. Only an answer from the core — an

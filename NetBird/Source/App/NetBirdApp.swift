@@ -203,6 +203,14 @@ struct NetBirdApp: App {
                     }
                     #endif
                     #if os(tvOS)
+                    .onOpenURL { url in
+                        // A Top Shelf card. As on iOS, acted on by the activation once
+                        // the real tunnel state is loaded.
+                        pendingURL = url
+                        if scenePhaseMirror.isActive {
+                            startActivation(viewModel: viewModel)
+                        }
+                    }
                     .onAppear {
                         // Seed the mirror before anything can read it: the activation task
                         // below bails out immediately if it still says inactive.
@@ -219,11 +227,20 @@ struct NetBirdApp: App {
                             startActivation(viewModel: viewModel)
                         } else {
                             stopActivation(viewModel: viewModel)
+                            // As on iOS: a link not acted on belongs to the visit that ended.
+                            if newPhase == .background {
+                                pendingURL = nil
+                            }
                         }
                     }
                     #endif
             } else {
                 loadingView
+                    #if os(tvOS)
+                    .onOpenURL { url in
+                        pendingURL = url
+                    }
+                    #endif
                     #if os(iOS)
                     .onOpenURL { url in
                         pendingURL = url
@@ -285,7 +302,6 @@ struct NetBirdApp: App {
             }
 
             guard isAppActive, !Task.isCancelled else { return }
-            #if os(iOS)
             // After the state load: on a cold launch the view model still holds its
             // default state, and a link acted on it can connect a running tunnel.
             // Before checkLoginRequiredFlag: a login link starts the login itself.
@@ -293,7 +309,6 @@ struct NetBirdApp: App {
                 pendingURL = nil
                 handleWidgetURL(url, viewModel: viewModel)
             }
-            #endif
             viewModel.checkExtensionState()
             #if os(iOS)
             viewModel.checkLoginRequiredFlag()
@@ -337,8 +352,7 @@ struct NetBirdApp: App {
         }
     }
 
-    #if os(iOS)
-    /// Handles deep link URLs from the Home Screen widget.
+    /// Handles deep link URLs from the iOS Home Screen widget and the tvOS Top Shelf.
     private func handleWidgetURL(_ url: URL, viewModel: ViewModel) {
         switch WidgetURLAction.resolve(
             url,
@@ -349,40 +363,64 @@ struct NetBirdApp: App {
             viewModel.connect()
         case .disconnect:
             viewModel.close()
+        case .useExitNode(let name):
+            viewModel.routeViewModel.request(.use(name: name))
+        case .stopExitNode:
+            viewModel.routeViewModel.request(.stop)
+        case .showExitNodes:
+            #if os(tvOS)
+            viewModel.tvDestination = .exitNodes
+            #endif
+        case .showPeers:
+            #if os(tvOS)
+            viewModel.tvDestination = .peers
+            #endif
         case .none:
             break
         }
     }
-    #endif
 }
 
-#if os(iOS)
-/// What a `netbird://` link from the Home Screen widget asks the app to do.
+/// What a `netbird://` link from the iOS Home Screen widget or the tvOS Top Shelf
+/// asks the app to do. The link may have been drawn from an older state than the
+/// tunnel's, so each action is checked against the state the app has just loaded.
 enum WidgetURLAction: Equatable {
     case connect
     case disconnect
+    case useExitNode(name: String)
+    case stopExitNode
+    case showExitNodes
+    case showPeers
     case none
 
     /// - Parameter loginInProgress: the sign-in browser is open
     ///   (`NetworkExtensionAdapter.showBrowser`).
     static func resolve(_ url: URL, state: VPNDisplayState, loginInProgress: Bool = false) -> WidgetURLAction {
-        guard url.scheme == "netbird" else { return .none }
-        switch url.host {
-        case "login", "connect":
+        guard let link = NetBirdDeepLink(url: url) else { return .none }
+        switch link {
+        case .login, .connect:
             // The widget can still draw a login link after the tunnel is up again:
             // iOS delays widget reloads asked for by the tunnel extension. Connecting
             // a running tunnel restarts it, so only a stopped tunnel connects.
             // An open sign-in is left alone: a connect would start a new login and
             // drop it, while its browser stays on the old one.
             return state == .disconnected && !loginInProgress ? .connect : .none
-        case "disconnect":
+        case .disconnect:
             return state == .connected ? .disconnect : .none
-        default:
+        // Exit nodes only exist in a running tunnel's network map.
+        case .useExitNode(let name):
+            return state == .connected ? .useExitNode(name: name) : .none
+        case .stopExitNode:
+            return state == .connected ? .stopExitNode : .none
+        case .exitNodes:
+            return .showExitNodes
+        case .peers:
+            return .showPeers
+        case .open:
             return .none
         }
     }
 }
-#endif
 
 /// Loads ViewModel asynchronously to avoid blocking app launch.
 /// The Go runtime initialization (from NetBirdSDK) can take several seconds on cold start.

@@ -19,6 +19,9 @@ import UIKit
 #if os(iOS)
 import WidgetKit
 #endif
+#if os(tvOS)
+import TVServices
+#endif
 
 /// Used by updateManagementURL to check if SSO is supported
 class SSOCheckListener: NSObject, NetBirdSDKSSOListenerProtocol {
@@ -54,6 +57,14 @@ enum VPNDisplayState {
     case disconnected
 }
 
+#if os(tvOS)
+/// A screen a Top Shelf card asks the app to show.
+enum TVDestination: Equatable {
+    case peers
+    case exitNodes
+}
+#endif
+
 /// For both iOS and tvOS (tvOS 17+ required for VPN support).
 @MainActor
 class ViewModel: ObservableObject {
@@ -77,6 +88,10 @@ class ViewModel: ObservableObject {
     @Published var showFqdnCopiedAlert = false
     @Published var showIpCopiedAlert = false
     @Published var showAuthenticationRequired = false
+    #if os(tvOS)
+    /// Set by a Top Shelf link; the view that shows the destination clears it.
+    @Published var tvDestination: TVDestination?
+    #endif
     @Published var navigateToServerView = false
     @Published var navigateToProfilesView = false
 
@@ -294,6 +309,16 @@ class ViewModel: ObservableObject {
         networkExtensionAdapter.objectWillChange
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &cancellables)
+
+        #if os(tvOS)
+        // The exit node list and selection reach the Top Shelf through the routes,
+        // which change without the display state moving. @Published fires before the
+        // value is stored, so hop once to read the new list.
+        routeViewModel.$routeInfo
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.publishTopShelfState() }
+            .store(in: &cancellables)
+        #endif
     }
 
     /// Stops long-lived monitors and removes the VPN status observer.
@@ -533,6 +558,9 @@ class ViewModel: ObservableObject {
         #if os(iOS)
         updateWidgetState()
         #endif
+        #if os(tvOS)
+        publishTopShelfState()
+        #endif
     }
 
     /// Called when the user dismisses the interactive login browser without completing
@@ -648,7 +676,35 @@ class ViewModel: ObservableObject {
         #if os(iOS)
         updateWidgetState()
         #endif
+        #if os(tvOS)
+        publishTopShelfState()
+        #endif
     }
+
+    #if os(tvOS)
+    /// Writes what the Top Shelf cards are drawn from to the App Group and asks the
+    /// system to reload them, when it changed. Called on every display state change
+    /// and whenever the routes are read again (exit node list and selection).
+    func publishTopShelfState() {
+        let defaults = UserDefaults(suiteName: GlobalConstants.userPreferencesSuiteName)
+        let status: TopShelfState.Status
+        switch vpnDisplayState {
+        case .connected: status = .connected
+        case .connecting: status = .connecting
+        case .disconnecting: status = .disconnecting
+        case .disconnected: status = .disconnected
+        }
+        let state = TopShelfState.next(
+            status: status,
+            exitNodes: routeViewModel.exitNodes.map(\.name),
+            selectedExitNode: routeViewModel.selectedExitNode?.name,
+            previous: TopShelfStateStore.load(from: defaults)
+        )
+        if TopShelfStateStore.save(state, to: defaults) {
+            TVTopShelfContentProvider.topShelfContentDidChange()
+        }
+    }
+    #endif
 
     #if os(iOS)
     /// Writes current VPN state to shared UserDefaults so the widget can read it.

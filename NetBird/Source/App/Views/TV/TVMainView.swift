@@ -26,6 +26,18 @@ struct TVMainView: View {
 
     @State private var selectedTab = 0
 
+    private func showTVDestination(_ destination: TVDestination?) {
+        switch destination {
+        case .peers:
+            selectedTab = 1
+            viewModel.tvDestination = nil
+        case .exitNodes:
+            selectedTab = 0
+        case nil:
+            break
+        }
+    }
+
     var body: some View {
         TabView(selection: $selectedTab) {
             TVConnectionView()
@@ -53,6 +65,20 @@ struct TVMainView: View {
                     Label("Settings", systemImage: "gear")
                 }
                 .tag(3)
+        }
+        // A Top Shelf card: show the tab it names. The exit node list itself is opened
+        // by TVExitNodeSelector on the Connection tab, once there are nodes to list.
+        .onChange(of: viewModel.tvDestination) { _, destination in
+            showTVDestination(destination)
+        }
+        .onAppear {
+            showTVDestination(viewModel.tvDestination)
+        }
+        .onChange(of: viewModel.vpnDisplayState) { _, state in
+            // With the tunnel down there are no exit nodes to wait for.
+            if state == .disconnected, viewModel.tvDestination == .exitNodes {
+                viewModel.tvDestination = nil
+            }
         }
         .onChange(of: viewModel.mdmRestrictions.features.disableNetworks) { _, hidden in
             // Leaving the selection on a tab that no longer exists shows a

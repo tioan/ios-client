@@ -38,6 +38,25 @@ final class WidgetURLActionTests: XCTestCase {
         XCTAssertEqual(WidgetURLAction.resolve(connect, state: .disconnected, loginInProgress: true), .none)
     }
 
+    func testExitNodeLinksActOnlyOnAConnectedTunnel() {
+        let use = NetBirdDeepLink.useExitNode(name: "exit-aldrin").url
+        let stop = NetBirdDeepLink.stopExitNode.url
+        XCTAssertEqual(WidgetURLAction.resolve(use, state: .connected), .useExitNode(name: "exit-aldrin"))
+        XCTAssertEqual(WidgetURLAction.resolve(stop, state: .connected), .stopExitNode)
+        for state in [VPNDisplayState.disconnected, .connecting, .disconnecting] {
+            XCTAssertEqual(WidgetURLAction.resolve(use, state: state), .none)
+            XCTAssertEqual(WidgetURLAction.resolve(stop, state: state), .none)
+        }
+    }
+
+    func testNavigationLinksShowTheirScreenInAnyState() {
+        for state in [VPNDisplayState.connected, .disconnected, .connecting, .disconnecting] {
+            XCTAssertEqual(WidgetURLAction.resolve(NetBirdDeepLink.peers.url, state: state), .showPeers)
+            XCTAssertEqual(WidgetURLAction.resolve(NetBirdDeepLink.exitNodes.url, state: state), .showExitNodes)
+            XCTAssertEqual(WidgetURLAction.resolve(NetBirdDeepLink.open.url, state: state), .none)
+        }
+    }
+
     func testOtherLinksDoNothing() {
         XCTAssertEqual(WidgetURLAction.resolve(URL(string: "netbird://unknown")!, state: .disconnected), .none)
         XCTAssertEqual(WidgetURLAction.resolve(URL(string: "https://login")!, state: .disconnected), .none)

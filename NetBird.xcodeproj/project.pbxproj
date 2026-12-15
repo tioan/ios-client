@@ -233,6 +233,19 @@
 		F1B2920A2EE0BC46001D91B8 /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */; };
 		F1B2920B2EE0BC46001D91B8 /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */; };
 		F2DCB2437ECA42C3AEC3C895 /* FirstLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BFDF94163AF4C32A44DB3CD /* FirstLaunchView.swift */; };
+		D7A5E0202FA0000100000001 /* NetBirdDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0102FA0000100000001 /* NetBirdDeepLink.swift */; };
+		D7A5E0212FA0000100000001 /* NetBirdDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0102FA0000100000001 /* NetBirdDeepLink.swift */; };
+		D7A5E0222FA0000100000001 /* NetBirdDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0102FA0000100000001 /* NetBirdDeepLink.swift */; };
+		D7A5E0232FA0000100000001 /* TopShelfState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0112FA0000100000001 /* TopShelfState.swift */; };
+		D7A5E0242FA0000100000001 /* TopShelfState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0112FA0000100000001 /* TopShelfState.swift */; };
+		D7A5E0252FA0000100000001 /* TopShelfState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0112FA0000100000001 /* TopShelfState.swift */; };
+		D7A5E0262FA0000100000001 /* ExitNodeRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0122FA0000100000001 /* ExitNodeRequest.swift */; };
+		D7A5E0272FA0000100000001 /* ExitNodeRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0122FA0000100000001 /* ExitNodeRequest.swift */; };
+		D7A5E0282FA0000100000001 /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */; };
+		D7A5E0292FA0000100000001 /* NetBirdDeepLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0132FA0000100000001 /* NetBirdDeepLinkTests.swift */; };
+		D7A5E02A2FA0000100000001 /* TopShelfCardsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0142FA0000100000001 /* TopShelfCardsTests.swift */; };
+		D7A5E02B2FA0000100000001 /* ExitNodeRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A5E0152FA0000100000001 /* ExitNodeRequestTests.swift */; };
+		D7A5E00B2FA0000100000001 /* NetBirdTVTopShelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D7A5E0012FA0000100000001 /* NetBirdTVTopShelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -264,6 +277,13 @@
 			remoteGlobalIDString = 55D865822F70982000A2EFF8;
 			remoteInfo = NetBirdWidgetExtensionExtension;
 		};
+		D7A5E00C2FA0000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50A8910F2A792A15007C48FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7A5E0042FA0000100000001;
+			remoteInfo = NetBirdTVTopShelf;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -274,6 +294,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				441C5B062EDF0DD20055EEFC /* NetBirdTVNetworkExtension.appex in Embed Foundation Extensions */,
+				D7A5E00B2FA0000100000001 /* NetBirdTVTopShelf.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -440,6 +461,13 @@
 		F1B292062EE0AC25001D91B8 /* EnvVarPackager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvVarPackager.swift; sourceTree = "<group>"; };
 		F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		F8BCB110545747678AA5A9C2 /* TVServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVServerView.swift; sourceTree = "<group>"; };
+		D7A5E0012FA0000100000001 /* NetBirdTVTopShelf.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NetBirdTVTopShelf.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7A5E0102FA0000100000001 /* NetBirdDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetBirdDeepLink.swift; sourceTree = "<group>"; };
+		D7A5E0112FA0000100000001 /* TopShelfState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopShelfState.swift; sourceTree = "<group>"; };
+		D7A5E0122FA0000100000001 /* ExitNodeRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExitNodeRequest.swift; sourceTree = "<group>"; };
+		D7A5E0132FA0000100000001 /* NetBirdDeepLinkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetBirdDeepLinkTests.swift; sourceTree = "<group>"; };
+		D7A5E0142FA0000100000001 /* TopShelfCardsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TopShelfCardsTests.swift; sourceTree = "<group>"; };
+		D7A5E0152FA0000100000001 /* ExitNodeRequestTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExitNodeRequestTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -464,12 +492,20 @@
 			);
 			target = C4BEBDBD1DC2C4D7764C202C /* NetBirdTests */;
 		};
+		D7A5E0032FA0000100000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D7A5E0042FA0000100000001 /* NetBirdTVTopShelf */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		441C5AEF2EDF0DAE0055EEFC /* NetBird TV */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = "NetBird TV"; sourceTree = "<group>"; };
 		441C5AFF2EDF0DD20055EEFC /* NetBirdTVNetworkExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (441C5B072EDF0DD20055EEFC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = NetBirdTVNetworkExtension; sourceTree = "<group>"; };
 		55D865882F70982000A2EFF8 /* NetBirdWidgetExtension */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (55D865992F70982100A2EFF8 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, AA0018032F22001800000001 /* Exceptions for "NetBirdWidgetExtension" folder in "NetBirdTests" target */, ); explicitFileTypes = {}; explicitFolders = (); path = NetBirdWidgetExtension; sourceTree = "<group>"; };
+		D7A5E0022FA0000100000001 /* NetBirdTVTopShelf */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (D7A5E0032FA0000100000001 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = NetBirdTVTopShelf; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -539,6 +575,13 @@
 			files = (
 				1C4E6A81CD33FF6D2DEFF8D5 /* Foundation.framework in Frameworks */,
 				AA000C012F22000C00000001 /* NetBirdSDK.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7A5E0062FA0000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -641,6 +684,7 @@
 				441C5AEF2EDF0DAE0055EEFC /* NetBird TV */,
 				441C5AFF2EDF0DD20055EEFC /* NetBirdTVNetworkExtension */,
 				55D865882F70982000A2EFF8 /* NetBirdWidgetExtension */,
+				D7A5E0022FA0000100000001 /* NetBirdTVTopShelf */,
 				50A891182A792A15007C48FC /* Products */,
 				50245A182A7BCE830034792B /* Frameworks */,
 				651C942641826A7AA94ED369 /* NetBirdTests */,
@@ -654,6 +698,7 @@
 				50245A522A80431B0034792B /* NetbirdNetworkExtension.appex */,
 				441C5AEE2EDF0DAE0055EEFC /* NetBird TV.app */,
 				441C5AFD2EDF0DD20055EEFC /* NetBirdTVNetworkExtension.appex */,
+				D7A5E0012FA0000100000001 /* NetBirdTVTopShelf.appex */,
 				50733EE9CE10FEDDA61600B8 /* NetBirdTests.xctest */,
 				55D865832F70982000A2EFF8 /* NetBirdWidgetExtensionExtension.appex */,
 			);
@@ -678,6 +723,9 @@
 				978FC46F2EEDF167002D0EB8 /* AppLogger.swift */,
 				A7C0DE002F9A0001001A2B3C /* GoCrashCapture.swift */,
 				F1B292092EE0BC40001D91B8 /* GlobalConstants.swift */,
+				D7A5E0102FA0000100000001 /* NetBirdDeepLink.swift */,
+				D7A5E0112FA0000100000001 /* TopShelfState.swift */,
+				D7A5E0122FA0000100000001 /* ExitNodeRequest.swift */,
 				A1C3D5E72F000001001A2B3C /* WiFiOnDemandPolicy.swift */,
 				A1C3D5E82F000002001A2B3C /* CellularOnDemandPolicy.swift */,
 				F1B292062EE0AC25001D91B8 /* EnvVarPackager.swift */,
@@ -795,6 +843,9 @@
 				AA000B002F22000B00000001 /* ProfileMigrationTests.swift */,
 				AA000B022F22000B00000002 /* ProfileConnectionCacheTests.swift */,
 				AA0016002F22001600000001 /* WidgetURLActionTests.swift */,
+				D7A5E0132FA0000100000001 /* NetBirdDeepLinkTests.swift */,
+				D7A5E0142FA0000100000001 /* TopShelfCardsTests.swift */,
+				D7A5E0152FA0000100000001 /* ExitNodeRequestTests.swift */,
 			);
 			path = NetBirdTests;
 			sourceTree = "<group>";
@@ -834,6 +885,7 @@
 			);
 			dependencies = (
 				441C5B052EDF0DD20055EEFC /* PBXTargetDependency */,
+				D7A5E00D2FA0000100000001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				441C5AEF2EDF0DAE0055EEFC /* NetBird TV */,
@@ -964,6 +1016,28 @@
 			productReference = 50733EE9CE10FEDDA61600B8 /* NetBirdTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		D7A5E0042FA0000100000001 /* NetBirdTVTopShelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7A5E0082FA0000100000001 /* Build configuration list for PBXNativeTarget "NetBirdTVTopShelf" */;
+			buildPhases = (
+				D7A5E0052FA0000100000001 /* Sources */,
+				D7A5E0062FA0000100000001 /* Frameworks */,
+				D7A5E0072FA0000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D7A5E0022FA0000100000001 /* NetBirdTVTopShelf */,
+			);
+			name = NetBirdTVTopShelf;
+			packageProductDependencies = (
+			);
+			productName = NetBirdTVTopShelf;
+			productReference = D7A5E0012FA0000100000001 /* NetBirdTVTopShelf.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1014,6 +1088,7 @@
 				50245A512A80431B0034792B /* NetbirdNetworkExtension */,
 				441C5AED2EDF0DAE0055EEFC /* NetBird TV */,
 				441C5AFC2EDF0DD20055EEFC /* NetBirdTVNetworkExtension */,
+				D7A5E0042FA0000100000001 /* NetBirdTVTopShelf */,
 				C4BEBDBD1DC2C4D7764C202C /* NetBirdTests */,
 				55D865822F70982000A2EFF8 /* NetBirdWidgetExtensionExtension */,
 			);
@@ -1091,6 +1166,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D7A5E0072FA0000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -1145,6 +1227,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D7A5E0212FA0000100000001 /* NetBirdDeepLink.swift in Sources */,
+				D7A5E0242FA0000100000001 /* TopShelfState.swift in Sources */,
+				D7A5E0272FA0000100000001 /* ExitNodeRequest.swift in Sources */,
 				445B5F752EECAF01008932B8 /* GlobalConstants.swift in Sources */,
 				A1C3D5E92F000003001A2B3C /* WiFiOnDemandPolicy.swift in Sources */,
 				A1C3D5ED2F000007001A2B3C /* CellularOnDemandPolicy.swift in Sources */,
@@ -1252,6 +1337,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D7A5E0202FA0000100000001 /* NetBirdDeepLink.swift in Sources */,
+				D7A5E0232FA0000100000001 /* TopShelfState.swift in Sources */,
+				D7A5E0262FA0000100000001 /* ExitNodeRequest.swift in Sources */,
 				50CD84362AD82F9400CF830B /* ServerView.swift in Sources */,
 				50C5D30F2BDD96CF003159BE /* RoutesSelectionDetails.swift in Sources */,
 				50A8911D2A792A15007C48FC /* MainView.swift in Sources */,
@@ -1330,6 +1418,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D7A5E0292FA0000100000001 /* NetBirdDeepLinkTests.swift in Sources */,
+				D7A5E02A2FA0000100000001 /* TopShelfCardsTests.swift in Sources */,
+				D7A5E02B2FA0000100000001 /* ExitNodeRequestTests.swift in Sources */,
 				94F739DA3E076313908BA6DF /* GlobalConstantsTests.swift in Sources */,
 				AA0016012F22001600000001 /* WidgetURLActionTests.swift in Sources */,
 				E2A000042F90000100000001 /* NetworkReconnectionStateTests.swift in Sources */,
@@ -1345,6 +1436,16 @@
 				AA000B012F22000B00000001 /* ProfileMigrationTests.swift in Sources */,
 				AA000B032F22000B00000003 /* ProfileConnectionCacheTests.swift in Sources */,
 				AA0017012F22001700000001 /* WidgetProfilePathsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7A5E0052FA0000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7A5E0222FA0000100000001 /* NetBirdDeepLink.swift in Sources */,
+				D7A5E0252FA0000100000001 /* TopShelfState.swift in Sources */,
+				D7A5E0282FA0000100000001 /* GlobalConstants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1371,6 +1472,11 @@
 			isa = PBXTargetDependency;
 			target = 55D865822F70982000A2EFF8 /* NetBirdWidgetExtensionExtension */;
 			targetProxy = 55D865962F70982100A2EFF8 /* PBXContainerItemProxy */;
+		};
+		D7A5E00D2FA0000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D7A5E0042FA0000100000001 /* NetBirdTVTopShelf */;
+			targetProxy = D7A5E00C2FA0000100000001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1934,6 +2040,80 @@
 			};
 			name = Release;
 		};
+		D7A5E0092FA0000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = NetBirdTVTopShelf/NetBirdTVTopShelf.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NetBirdTVTopShelf/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NetBirdTVTopShelf;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.tv.topshelf;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		D7A5E00A2FA0000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = NetBirdTVTopShelf/NetBirdTVTopShelf.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TA739QLA7A;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NetBirdTVTopShelf/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NetBirdTVTopShelf;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.netbird.app.tv.topshelf;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1996,6 +2176,15 @@
 			buildConfigurations = (
 				55D8659B2F70982100A2EFF8 /* Debug */,
 				55D8659C2F70982100A2EFF8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D7A5E0082FA0000100000001 /* Build configuration list for PBXNativeTarget "NetBirdTVTopShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D7A5E0092FA0000100000001 /* Debug */,
+				D7A5E00A2FA0000100000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
